@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Horloge en temps réel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      padding: 40px;
+      text-align: center;
+    }
+    input {
+      font-size: 24px;
+      text-align: center;
+      padding: 10px;
+      width: 200px;
+    }
+    button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🕒 Horloge en temps réel</h1>
+  <input type="text" id="horloge" readonly>
+  <br><br>
+  <a href="index.html"><button>⬅ Retour au menu</button></a>
+
+  <script>
+    function actualiserHeure() {
+      var maintenant = new Date();
+      var heures = String(maintenant.getHours()).padStart(2, '0');
+      var minutes = String(maintenant.getMinutes()).padStart(2, '0');
+      var secondes = String(maintenant.getSeconds()).padStart(2, '0');
+      var heureFormatee = heures + ":" + minutes + ":" + secondes;
+
+      document.getElementById("horloge").value = heureFormatee;
+      setTimeout(actualiserHeure, 1000);
+    }
+
+    actualiserHeure();
+  </script>
+</body>
+</html>

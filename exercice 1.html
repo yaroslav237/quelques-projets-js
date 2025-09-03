@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 1 - Manipulation de chaînes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      padding: 40px;
+      max-width: 600px;
+      margin: auto;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 18px;
+      color: #333;
+    }
+    .result {
+      background-color: #e6f7ff;
+      padding: 15px;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📝 Exercice 1 : Manipulation de chaînes</h1>
+  <label for="chaine">Saisissez une chaîne de caractères :</label>
+  <input type="text" id="chaine" placeholder="Tapez ici..." oninput="analyserChaine()">
+
+  <div class="result">
+    <p id="longueur">Longueur : </p>
+    <p id="souschaine">Sous-chaîne (3 premiers caractères) : </p>
+  </div>
+
+  <a href="index.html"><button>⬅ Retour au menu</button></a>
+
+  <script>
+    function analyserChaine() {
+      var texte = document.getElementById("chaine").value;
+      var longueur = texte.length;
+      var souschaine = texte.substring(0, 3);
+
+      document.getElementById("longueur").textContent = "Longueur : " + longueur;
+      document.getElementById("souschaine").textContent = "Sous-chaîne (3 premiers caractères) : " + souschaine;
+    }
+  </script>
+</body>
+</html>

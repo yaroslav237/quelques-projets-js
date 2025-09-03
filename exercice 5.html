@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Manipulation de tableaux</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff8f0;
+      padding: 40px;
+      max-width: 600px;
+      margin: auto;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px 0;
+      width: 100%;
+    }
+    .result {
+      background-color: #f0f0f0;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📊 Exercice 5 : Manipulation de tableaux</h1>
+
+  <p>Tableau initial : <span id="tableauAffiche"></span></p>
+
+  <label for="ajout">Ajouter un nombre :</label>
+  <input type="number" id="ajout">
+  <button onclick="ajouter()">Ajouter</button>
+
+  <label for="suppression">Supprimer un nombre :</label>
+  <input type="number" id="suppression">
+  <button onclick="supprimer()">Supprimer</button>
+
+  <button onclick="trier()">Trier le tableau</button>
+
+  <div class="result">
+    <p id="resultat">Résultat : </p>
+  </div>
+
+  <a href="index.html"><button>⬅ Retour au menu</button></a>
+
+  <script>
+    var tableau = [12, 5, 8, 21, 3];
+
+    function afficherTableau() {
+      document.getElementById("tableauAffiche").textContent = "[" + tableau.join(", ") + "]";
+    }
+
+    function ajouter() {
+      var val = parseInt(document.getElementById("ajout").value);
+      if (!isNaN(val)) {
+        tableau.push(val);
+        afficherTableau();
+        document.getElementById("resultat").textContent = "Ajouté : " + val;
+      }
+    }
+
+    function supprimer() {
+      var val = parseInt(document.getElementById("suppression").value);
+      var index = tableau.indexOf(val);
+      if (index !== -1) {
+        tableau.splice(index, 1);
+        afficherTableau();
+        document.getElementById("resultat").textContent = "Supprimé : " + val;
+      } else {
+        document.getElementById("resultat").textContent = "Valeur non trouvée dans le tableau.";
+      }
+    }
+
+    function trier() {
+      tableau.sort(function(a, b) { return a - b; });
+      afficherTableau();
+      document.getElementById("resultat").textContent = "Tableau trié.";
+    }
+
+    afficherTableau();
+  </script>
+</body>
+</html>

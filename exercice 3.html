@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 3 - Manipulation de dates</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      padding: 40px;
+      max-width: 600px;
+      margin: auto;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px 0;
+      width: 100%;
+    }
+    .result {
+      background-color: #e6f7ff;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <h1>📅 Exercice 3 : Manipulation de dates</h1>
+
+  <label for="dateInput">Saisissez une date (JJ-MM-AAAA) :</label>
+  <input type="text" id="dateInput" placeholder="Ex : 15-08-2025">
+  <button onclick="analyserDate()">Analyser la date</button>
+
+  <div class="result">
+    <p id="jour">Jour : </p>
+    <p id="mois">Mois : </p>
+    <p id="annee">Année : </p>
+    <p id="difference">Différence avec aujourd’hui : </p>
+  </div>
+
+  <a href="index.html"><button>⬅ Retour au menu</button></a>
+
+  <script>
+    function analyserDate() {
+      var saisie = document.getElementById("dateInput").value;
+      var parties = saisie.split("-");
+      
+      if (parties.length === 3) {
+        var jour = parseInt(parties[0]);
+        var mois = parseInt(parties[1]) - 1; // JavaScript compte les mois de 0 à 11
+        var annee = parseInt(parties[2]);
+
+        var dateSaisie = new Date(annee, mois, jour);
+
+        if (!isNaN(dateSaisie)) {
+          document.getElementById("jour").textContent = "Jour : " + dateSaisie.getDate();
+          document.getElementById("mois").textContent = "Mois : " + (dateSaisie.getMonth() + 1);
+          document.getElementById("annee").textContent = "Année : " + dateSaisie.getFullYear();
+
+          var aujourdHui = new Date();
+          var diffMs = aujourdHui - dateSaisie;
+          var diffJours = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+          document.getElementById("difference").textContent = "Différence avec aujourd’hui : " + diffJours + " jour(s)";
+        } else {
+          alert("Date invalide. Veuillez respecter le format JJ-MM-AAAA.");
+        }
+      } else {
+        alert("Format incorrect. Utilisez JJ-MM-AAAA.");
+      }
+    }
+  </script>
+</body>
+</html>

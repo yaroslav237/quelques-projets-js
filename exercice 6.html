@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculateur de prêt hypothécaire</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f8fc;
+      padding: 40px;
+      max-width: 600px;
+      margin: auto;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px 0;
+      width: 100%;
+    }
+    .result {
+      background-color: #e6f7ff;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <h1>🏠 Calculateur de prêt hypothécaire</h1>
+
+  <label for="montant">Montant du prêt (FCFA) :</label>
+  <input type="number" id="montant" placeholder="Ex : 1000000">
+
+  <label for="taux">Taux d'intérêt annuel (%) :</label>
+  <input type="number" id="taux" placeholder="Ex : 5">
+
+  <label for="duree">Durée du prêt (années) :</label>
+  <input type="number" id="duree" placeholder="Ex : 20">
+
+  <button onclick="calculerPaiement()">Calculer le paiement mensuel</button>
+
+  <div class="result">
+    <p id="paiement">Paiement mensuel : </p>
+  </div>
+
+  <a href="index.html"><button>⬅ Retour au menu</button></a>
+
+  <script>
+    function calculerPaiement() {
+      var P = parseFloat(document.getElementById("montant").value);
+      var tauxAnnuel = parseFloat(document.getElementById("taux").value);
+      var dureeAnnees = parseInt(document.getElementById("duree").value);
+
+      if (isNaN(P) || P <= 0) {
+        alert("Veuillez entrer un montant de prêt valide et positif.");
+        return;
+      }
+      if (isNaN(tauxAnnuel) || tauxAnnuel <= 0) {
+        alert("Veuillez entrer un taux d'intérêt annuel valide et positif.");
+        return;
+      }
+      if (isNaN(dureeAnnees) || dureeAnnees <= 0) {
+        alert("Veuillez entrer une durée en années valide et positive.");
+        return;
+      }
+
+      var r = tauxAnnuel / 100 / 12; // taux mensuel en décimal
+      var n = dureeAnnees * 12; // nombre total de paiements
+
+      var M = P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      var MArrondi = M.toFixed(2);
+
+      document.getElementById("paiement").textContent = "Paiement mensuel : " + MArrondi + " FCFA";
+    }
+  </script>
+</body>
+</html>
